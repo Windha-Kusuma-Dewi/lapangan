@@ -3,7 +3,9 @@ import 'package:lapangan/booking.dart';
 import 'package:lapangan/qr.dart';
 
 class Payment extends StatelessWidget {
-  const Payment({super.key});
+  final Map<String, dynamic> bookingData;
+
+  const Payment({super.key, required this.bookingData});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,6 @@ class Payment extends StatelessWidget {
         foregroundColor: Colors.black,
         elevation: 1,
       ),
-
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
         child: Column(
@@ -36,6 +37,7 @@ class Payment extends StatelessWidget {
             ),
             SizedBox(height: 30),
 
+            // --- Pay on Location ---
             Container(
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -49,9 +51,16 @@ class Payment extends StatelessWidget {
                   Expanded(
                     child: InkWell(
                       onTap: () {
+                        final dataWithPayment = {
+                          ...bookingData,
+                          "paymentMethod": "Cash Payment",
+                        };
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => Booking()),
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                Booking(bookingData: dataWithPayment),
+                          ),
                         );
                       },
                       child: Column(
@@ -83,6 +92,7 @@ class Payment extends StatelessWidget {
 
             SizedBox(height: 15),
 
+            // --- Pay via QRIS ---
             Container(
               padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -96,10 +106,15 @@ class Payment extends StatelessWidget {
                   Expanded(
                     child: InkWell(
                       onTap: () {
+                        final dataWithPayment = {
+                          ...bookingData,
+                          "paymentMethod": "QRIS Payment",
+                        };
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => QRISPayment(),
+                            builder: (context) =>
+                                QRISPayment(bookingData: dataWithPayment),
                           ),
                         );
                       },

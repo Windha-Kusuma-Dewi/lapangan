@@ -1,15 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:lapangan/payment.dart';
 
-class Order extends StatelessWidget {
-  const Order({super.key});
+class OrderPage extends StatelessWidget {
+  final Map<String, String> court;
+  final Map<String, String> duration;
+  final int totalPrice;
+
+  const OrderPage({
+    super.key,
+    required this.court,
+    required this.duration,
+    required this.totalPrice,
+  });
 
   @override
   Widget build(BuildContext context) {
+    const int serviceFee = 5000;
+    final int total = totalPrice + serviceFee;
+
+    String formatRupiah(int value) {
+      return NumberFormat.currency(
+        locale: 'id_ID',
+        symbol: 'Rp ',
+        decimalDigits: 0,
+      ).format(value);
+    }
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text(
+        title: const Text(
           'Order Summary',
           style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
         ),
@@ -18,7 +39,7 @@ class Order extends StatelessWidget {
         elevation: 1,
       ),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             Card(
@@ -27,18 +48,18 @@ class Order extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Basketball Court A',
-                      style: TextStyle(
+                      court["name"] ?? "",
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Row(
                       children: [
                         Icon(
@@ -46,15 +67,20 @@ class Order extends StatelessWidget {
                           size: 20,
                           color: Colors.grey[700],
                         ),
-                        SizedBox(width: 6),
-                        Text('Jalan Cibalok, Blok 31b'),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            court["address"] ?? "",
+                            style: const TextStyle(fontSize: 14),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ],
                     ),
-                    SizedBox(height: 35),
-
+                    const SizedBox(height: 35),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
+                      children: const [
                         Row(
                           children: [
                             Icon(Icons.calendar_month_sharp, size: 20),
@@ -63,7 +89,7 @@ class Order extends StatelessWidget {
                           ],
                         ),
                         Text(
-                          'Today, Dec 15',
+                          'Today',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -71,14 +97,13 @@ class Order extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 8),
-                    Divider(color: Colors.black, thickness: 1),
-                    SizedBox(height: 8),
-
+                    const SizedBox(height: 8),
+                    const Divider(color: Colors.black, thickness: 1),
+                    const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
+                        const Row(
                           children: [
                             Icon(Icons.access_time_filled, size: 20),
                             SizedBox(width: 10),
@@ -86,22 +111,21 @@ class Order extends StatelessWidget {
                           ],
                         ),
                         Text(
-                          '2 Hours',
-                          style: TextStyle(
+                          duration["label"] ?? "",
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 8),
-                    Divider(color: Colors.black, thickness: 1),
-                    SizedBox(height: 8),
-
+                    const SizedBox(height: 8),
+                    const Divider(color: Colors.black, thickness: 1),
+                    const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
+                        const Row(
                           children: [
                             Icon(Icons.attach_money, size: 20),
                             SizedBox(width: 10),
@@ -112,52 +136,53 @@ class Order extends StatelessWidget {
                           ],
                         ),
                         Text(
-                          'Rp. 50.000',
-                          style: TextStyle(
+                          court["price"] ?? "",
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 30),
-
+                    const SizedBox(height: 30),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Subtotal (2 hours)',
+                          'Subtotal (${duration["label"]})',
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                        Text(
+                          formatRupiah(totalPrice),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Service Fee',
                           style: TextStyle(fontSize: 16),
                         ),
                         Text(
-                          'Rp. 100.000',
-                          style: TextStyle(
+                          formatRupiah(serviceFee),
+                          style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 32),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Service Fee', style: TextStyle(fontSize: 16)),
-                        Text(
-                          'Rp. 5.000',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 32),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
+                        const Text(
                           'Total',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
@@ -165,34 +190,34 @@ class Order extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Rp. 105.000',
-                          style: TextStyle(
+                          formatRupiah(total),
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 20,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 10),
                   ],
                 ),
               ),
             ),
-
-            SizedBox(height: 20),
-
+            const SizedBox(height: 20),
             Card(
               color: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 30,
+                ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.info),
-                    SizedBox(width: 8),
+                    const Icon(Icons.info),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,9 +230,10 @@ class Order extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
-                            'Full payment required at the time of booking. Cancellations made within 24 hours of the booking time will incur a 50% fee.',
+                            'Full payment required at the time of booking. '
+                            'Cancellations made within 24 hours of the booking time will incur a 50% fee.',
                             style: TextStyle(
                               color: Colors.grey[600],
                               fontSize: 14,
@@ -220,26 +246,36 @@ class Order extends StatelessWidget {
                 ),
               ),
             ),
-
-            Spacer(),
-
+            const Spacer(),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.black,
-                  padding: EdgeInsets.symmetric(vertical: 30),
+                  padding: const EdgeInsets.symmetric(vertical: 30),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 onPressed: () {
+                  // build booking data map and pass to Payment
+                  final bookingData = {
+                    "court": court,
+                    "duration": duration,
+                    "totalPrice": totalPrice,
+                    "serviceFee": serviceFee,
+                    "total": total,
+                    "date": DateFormat('yyyy-MM-dd').format(DateTime.now()),
+                  };
+
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => Payment()),
+                    MaterialPageRoute(
+                      builder: (context) => Payment(bookingData: bookingData),
+                    ),
                   );
                 },
-                child: Text(
+                child: const Text(
                   'Choose Payment Method',
                   style: TextStyle(color: Colors.white, fontSize: 16),
                 ),

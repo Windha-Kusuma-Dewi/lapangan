@@ -12,8 +12,9 @@ class Home extends StatelessWidget {
       "rating": "4.8",
       "type": "Indoor • Air Conditioned",
       "price": "Rp 50,000/hour",
-      "description": "Lapangan futsal ber-AC dengan permukaan lantai sintetis berkualitas tinggi, cocok untuk permainan cepat dan nyaman.",
-      "address": "Jl. Merdeka No. 10, Bandung"
+      "description":
+          "Lapangan futsal ber-AC dengan permukaan lantai sintetis berkualitas tinggi, cocok untuk permainan cepat dan nyaman.",
+      "address": "Jl. Merdeka No. 10, Bandung",
     },
     {
       "name": "Basketball Court B",
@@ -21,8 +22,9 @@ class Home extends StatelessWidget {
       "rating": "4.7",
       "type": "Outdoor • Premium Floor",
       "price": "Rp 75,000/hour",
-      "description": "Lapangan basket outdoor dengan lantai premium dan fasilitas pencahayaan malam hari.",
-      "address": "Jl. Diponegoro No. 45, Bandung"
+      "description":
+          "Lapangan basket outdoor dengan lantai premium dan fasilitas pencahayaan malam hari.",
+      "address": "Jl. Diponegoro No. 45, Bandung",
     },
     {
       "name": "Badminton Court C",
@@ -30,8 +32,9 @@ class Home extends StatelessWidget {
       "rating": "4.9",
       "type": "Indoor • Wooden Floor",
       "price": "Rp 45,000/hour",
-      "description": "Lapangan badminton dengan lantai kayu dan ventilasi alami yang nyaman.",
-      "address": "Jl. Asia Afrika No. 23, Bandung"
+      "description":
+          "Lapangan badminton dengan lantai kayu dan ventilasi alami yang nyaman.",
+      "address": "Jl. Asia Afrika No. 23, Bandung",
     },
   ];
 
@@ -71,8 +74,9 @@ class Home extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ClipRRect(
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(15)),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(15),
+                    ),
                     child: Image.asset(
                       package["image"]!,
                       height: 200,
@@ -81,8 +85,7 @@ class Home extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+                    padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -98,11 +101,12 @@ class Home extends StatelessWidget {
                             ),
                             Row(
                               children: [
-                                Icon(Icons.star,
-                                    color: Colors.amber, size: 16),
+                                Icon(Icons.star, color: Colors.amber, size: 16),
                                 SizedBox(width: 3),
-                                Text(package["rating"]!,
-                                    style: TextStyle(fontSize: 14)),
+                                Text(
+                                  package["rating"]!,
+                                  style: TextStyle(fontSize: 14),
+                                ),
                               ],
                             ),
                           ],
@@ -130,7 +134,7 @@ class Home extends StatelessWidget {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.black,
                                 foregroundColor: Colors.white,
-                                minimumSize: Size(80, 40),
+                                minimumSize: const Size(80, 40),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -139,11 +143,12 @@ class Home extends StatelessWidget {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => Duration(),
+                                    builder: (context) =>
+                                        DurationPage(court: package),
                                   ),
                                 );
                               },
-                              child: Text("Select"),
+                              child: const Text("Select"),
                             ),
                           ],
                         ),

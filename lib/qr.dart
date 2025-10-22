@@ -1,30 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:qr_flutter/qr_flutter.dart'; // Tambahkan di pubspec.yaml: qr_flutter: ^4.1.0
-
-void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: QRISPayment(),
-  ));
-}
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:lapangan/booking.dart';
 
 class QRISPayment extends StatelessWidget {
-  const QRISPayment({super.key});
+  final Map<String, dynamic> bookingData;
+  const QRISPayment({super.key, required this.bookingData});
 
-  // Format harga ke bentuk Rp 125.000
   String formatPrice(int value) {
-    return "Rp ${value.toString().replaceAllMapped(
-          RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-          (m) => "${m[1]}.",
-        )}";
+    return "Rp ${value.toString().replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (m) => "${m[1]}.")}";
   }
 
   @override
   Widget build(BuildContext context) {
-    // Data dummy
-    String courtName = "Lapangan Futsal A";
-    int totalPrice = 125000;
-    String qrData = "PAYMENT|$courtName|$totalPrice";
+    final int total = (bookingData['total'] is int)
+        ? bookingData['total'] as int
+        : int.tryParse(bookingData['total'].toString()) ?? 0;
+    final String courtName = (bookingData['court'] is Map)
+        ? (bookingData['court']['name'] ?? 'Court')
+        : 'Court';
+    final String qrData =
+        "PAYMENT|${bookingData['paymentMethod'] ?? ''}|$courtName|$total";
 
     return Scaffold(
       appBar: AppBar(
@@ -32,7 +27,10 @@ class QRISPayment extends StatelessWidget {
         title: const Text(
           "QRIS Payment",
           style: TextStyle(
-              fontWeight: FontWeight.bold, color: Colors.black, fontSize: 18),
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+            fontSize: 18,
+          ),
         ),
         centerTitle: true,
         iconTheme: const IconThemeData(color: Colors.black),
@@ -44,21 +42,20 @@ class QRISPayment extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 20),
-
-            // Payment Amount
             Text(
               "Payment Amount",
               style: TextStyle(fontSize: 14, color: Colors.grey[600]),
             ),
             const SizedBox(height: 4),
             Text(
-              formatPrice(totalPrice),
+              formatPrice(total),
               style: const TextStyle(
-                  fontSize: 22, fontWeight: FontWeight.bold, color: Colors.black),
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
             ),
             const SizedBox(height: 24),
-
-            // QR Code Box
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
@@ -66,9 +63,10 @@ class QRISPayment extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
                   BoxShadow(
-                      color: Colors.grey.withOpacity(0.2),
-                      blurRadius: 10,
-                      offset: const Offset(0, 5))
+                    color: Colors.grey.withOpacity(0.2),
+                    blurRadius: 10,
+                    offset: const Offset(0, 5),
+                  ),
                 ],
               ),
               child: QrImageView(
@@ -79,8 +77,6 @@ class QRISPayment extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-
-            // Text instruction
             const Text(
               "Scan to Pay",
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
@@ -91,14 +87,18 @@ class QRISPayment extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: Colors.grey[600]),
             ),
-
             const Spacer(),
-
-            // Button "I Have Paid"
             ElevatedButton(
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text("Payment confirmed!")),
+                );
+                // navigasi ke booking setelah konfirmasi
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Booking(bookingData: bookingData),
+                  ),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -111,12 +111,12 @@ class QRISPayment extends StatelessWidget {
               child: const Text(
                 "I Have Paid",
                 style: TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.bold),
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
             const SizedBox(height: 16),
-
-            // Share & Save row
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
